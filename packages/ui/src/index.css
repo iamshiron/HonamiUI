@@ -1,0 +1,497 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/nunito-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+	--font-sans: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+	--font-mono: "IBM Plex Mono", "Fira Code", monospace;
+
+	--color-sakura-50: #fdf2f8;
+	--color-sakura-100: #fce7f3;
+	--color-sakura-200: #fbcfe8;
+	--color-sakura-300: #f9a8d4;
+	--color-sakura-400: #f472b6;
+	--color-sakura-500: #ec4899;
+	--color-sakura-600: #db2777;
+	--color-sakura-700: #be185d;
+	--color-sakura-800: #9d174d;
+	--color-sakura-900: #831843;
+
+	--color-bg: var(--honami-background);
+	--color-fg: var(--honami-text);
+	--color-surface: var(--honami-surface);
+	--color-surface-hover: var(--honami-surface-hover);
+	--color-surface-active: var(--honami-surface-active);
+	--color-border: var(--honami-border);
+	--color-border-strong: var(--honami-border-strong);
+	--color-muted: var(--honami-text-muted);
+	--color-muted-fg: var(--honami-text-secondary);
+	--color-accent: var(--honami-accent);
+	--color-accent-hover: var(--honami-accent-hover);
+	--color-accent-active: var(--honami-accent-active);
+	--color-accent-fg: var(--honami-accent-foreground);
+	--color-error: var(--honami-error);
+	--color-error-fg: var(--honami-error-foreground);
+	--color-warning: var(--honami-warning);
+	--color-warning-fg: var(--honami-warning-foreground);
+	--color-success: var(--honami-success);
+	--color-success-fg: var(--honami-success-foreground);
+	--color-info: var(--honami-info);
+	--color-info-fg: var(--honami-info-foreground);
+
+	--radius-honami: 5px;
+
+	--shadow-honami: 3px 3px 0 0 rgb(var(--honami-shadow-color));
+	--shadow-honami-sm: 2px 2px 0 0 rgb(var(--honami-shadow-color));
+	--shadow-honami-lg: 5px 5px 0 0 rgb(var(--honami-shadow-color));
+	--shadow-honami-xl: 7px 7px 0 0 rgb(var(--honami-shadow-color));
+	--shadow-honami-accent: 3px 3px 0 0 var(--honami-accent);
+
+	--animate-fade-in: fadeIn 200ms ease-out;
+	--animate-fade-out: fadeOut 200ms ease-out;
+	--animate-slide-up: slideUp 200ms ease-out;
+	--animate-slide-down: slideDown 200ms ease-out;
+	--animate-scale-in: scaleIn 200ms ease-out;
+	--animate-slide-in-left: slideInLeft 200ms ease-out;
+	--animate-slide-in-right: slideInRight 200ms ease-out;
+	--animate-slide-in-top: slideInTop 200ms ease-out;
+	--animate-slide-in-bottom: slideInBottom 200ms ease-out;
+
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-2xl: calc(var(--radius) + 8px);
+	--radius-3xl: calc(var(--radius) + 12px);
+	--radius-4xl: calc(var(--radius) + 16px);
+}
+
+@keyframes accordionDown {
+	from {
+		height: 0;
+	}
+	to {
+		height: var(--radix-accordion-content-height);
+	}
+}
+
+@keyframes accordionUp {
+	from {
+		height: var(--radix-accordion-content-height);
+	}
+	to {
+		height: 0;
+	}
+}
+
+@keyframes fadeIn {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes fadeOut {
+	0% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes slideUp {
+	0% {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideDown {
+	0% {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideInLeft {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(0);
+	}
+}
+
+@keyframes slideInRight {
+	0% {
+		transform: translateX(100%);
+	}
+	100% {
+		transform: translateX(0);
+	}
+}
+
+@keyframes slideInTop {
+	0% {
+		transform: translateY(-100%);
+	}
+	100% {
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideInBottom {
+	0% {
+		transform: translateY(100%);
+	}
+	100% {
+		transform: translateY(0);
+	}
+}
+
+@keyframes scaleIn {
+	0% {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes bars {
+	0%,
+	40%,
+	100% {
+		transform: scaleY(0.4);
+	}
+	20% {
+		transform: scaleY(1);
+	}
+}
+
+@keyframes stripes {
+	0% {
+		background-position: 1rem 0;
+	}
+	100% {
+		background-position: 0 0;
+	}
+}
+
+@keyframes indeterminate {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(400%);
+	}
+}
+
+@keyframes bounce {
+	0%,
+	80%,
+	100% {
+		transform: scale(0);
+	}
+	40% {
+		transform: scale(1);
+	}
+}
+
+:root {
+	--honami-radius: 5px;
+	--honami-transition-fast: 100ms;
+	--honami-transition: 200ms;
+	--honami-transition-slow: 300ms;
+	--radius: 0.3125rem;
+}
+
+:root,
+[data-theme="light"] {
+	--honami-background: #fafafa;
+	--honami-surface: #ffffff;
+	--honami-surface-hover: #f5f5f5;
+	--honami-surface-active: #e5e5e5;
+	--honami-border: #e1e1e1;
+	--honami-border-strong: #d4d4d4;
+	--honami-text: #171717;
+	--honami-text-secondary: #525252;
+	--honami-text-muted: #737373;
+	--honami-text-disabled: #a3a3a3;
+	--honami-accent: #ec4899;
+	--honami-accent-hover: #db2777;
+	--honami-accent-active: #be185d;
+	--honami-accent-foreground: #ffffff;
+	--honami-error: #dc2626;
+	--honami-error-foreground: #ffffff;
+	--honami-warning: #f59e0b;
+	--honami-warning-foreground: #171717;
+	--honami-success: #16a34a;
+	--honami-success-foreground: #ffffff;
+	--honami-info: #2563eb;
+	--honami-info-foreground: #ffffff;
+	--honami-shadow-color: 0 0 0 / 0.1;
+	--honami-overlay: 0 0 0 / 0.5;
+
+	--background: var(--honami-background);
+	--foreground: var(--honami-text);
+	--card: var(--honami-surface);
+	--card-foreground: var(--honami-text);
+	--popover: var(--honami-surface);
+	--popover-foreground: var(--honami-text);
+	--primary: var(--honami-accent);
+	--primary-foreground: var(--honami-accent-foreground);
+	--secondary: var(--honami-surface-hover);
+	--secondary-foreground: var(--honami-text);
+	--muted: var(--honami-surface-hover);
+	--muted-foreground: var(--honami-text-muted);
+	--accent: var(--honami-accent);
+	--accent-foreground: var(--honami-accent-foreground);
+	--destructive: var(--honami-error);
+	--border: var(--honami-border);
+	--input: var(--honami-border);
+	--ring: var(--honami-accent);
+	--chart-1: #f9a8d4;
+	--chart-2: #f472b6;
+	--chart-3: #ec4899;
+	--chart-4: #db2777;
+	--chart-5: #be185d;
+	--sidebar: var(--honami-surface);
+	--sidebar-foreground: var(--honami-text);
+	--sidebar-primary: var(--honami-accent);
+	--sidebar-primary-foreground: var(--honami-accent-foreground);
+	--sidebar-accent: var(--honami-surface-hover);
+	--sidebar-accent-foreground: var(--honami-text);
+	--sidebar-border: var(--honami-border);
+	--sidebar-ring: var(--honami-accent);
+}
+
+[data-theme="dark"],
+.dark {
+	--honami-background: #1a1a1a;
+	--honami-surface: #262626;
+	--honami-surface-hover: #333333;
+	--honami-surface-active: #404040;
+	--honami-border: #131313;
+	--honami-border-strong: #1a1a1a;
+	--honami-text: #fafafa;
+	--honami-text-secondary: #d4d4d4;
+	--honami-text-muted: #a3a3a3;
+	--honami-text-disabled: #737373;
+	--honami-accent: #f472b6;
+	--honami-accent-hover: #f9a8d4;
+	--honami-accent-active: #fbcfe8;
+	--honami-accent-foreground: #171717;
+	--honami-error: #f87171;
+	--honami-error-foreground: #171717;
+	--honami-warning: #fbbf24;
+	--honami-warning-foreground: #171717;
+	--honami-success: #4ade80;
+	--honami-success-foreground: #171717;
+	--honami-info: #60a5fa;
+	--honami-info-foreground: #171717;
+	--honami-shadow-color: 0 0 0 / 0.25;
+	--honami-overlay: 0 0 0 / 0.7;
+
+	--background: var(--honami-background);
+	--foreground: var(--honami-text);
+	--card: var(--honami-surface);
+	--card-foreground: var(--honami-text);
+	--popover: var(--honami-surface);
+	--popover-foreground: var(--honami-text);
+	--primary: var(--honami-accent);
+	--primary-foreground: var(--honami-accent-foreground);
+	--secondary: var(--honami-surface-hover);
+	--secondary-foreground: var(--honami-text);
+	--muted: var(--honami-surface-hover);
+	--muted-foreground: var(--honami-text-muted);
+	--accent: var(--honami-accent);
+	--accent-foreground: var(--honami-accent-foreground);
+	--destructive: var(--honami-error);
+	--border: var(--honami-border);
+	--input: var(--honami-border);
+	--ring: var(--honami-accent);
+	--chart-1: #f9a8d4;
+	--chart-2: #f472b6;
+	--chart-3: #ec4899;
+	--chart-4: #db2777;
+	--chart-5: #be185d;
+	--sidebar: var(--honami-surface);
+	--sidebar-foreground: var(--honami-text);
+	--sidebar-primary: var(--honami-accent);
+	--sidebar-primary-foreground: var(--honami-accent-foreground);
+	--sidebar-accent: var(--honami-surface-hover);
+	--sidebar-accent-foreground: var(--honami-text);
+	--sidebar-border: var(--honami-border);
+	--sidebar-ring: var(--honami-accent);
+}
+
+[data-theme="oled"] {
+	--honami-background: #000000;
+	--honami-surface: #0a0a0a;
+	--honami-surface-hover: #171717;
+	--honami-surface-active: #262626;
+	--honami-border: #0d0d0d;
+	--honami-border-strong: #1a1a1a;
+	--honami-text: #fafafa;
+	--honami-text-secondary: #e5e5e5;
+	--honami-text-muted: #a3a3a3;
+	--honami-text-disabled: #525252;
+	--honami-accent: #f472b6;
+	--honami-accent-hover: #f9a8d4;
+	--honami-accent-active: #fbcfe8;
+	--honami-accent-foreground: #000000;
+	--honami-error: #f87171;
+	--honami-error-foreground: #000000;
+	--honami-warning: #fbbf24;
+	--honami-warning-foreground: #000000;
+	--honami-success: #4ade80;
+	--honami-success-foreground: #000000;
+	--honami-info: #60a5fa;
+	--honami-info-foreground: #000000;
+	--honami-shadow-color: 255 255 255 / 0.05;
+	--honami-overlay: 0 0 0 / 0.85;
+
+	--background: var(--honami-background);
+	--foreground: var(--honami-text);
+	--card: var(--honami-surface);
+	--card-foreground: var(--honami-text);
+	--popover: var(--honami-surface);
+	--popover-foreground: var(--honami-text);
+	--primary: var(--honami-accent);
+	--primary-foreground: var(--honami-accent-foreground);
+	--secondary: var(--honami-surface-hover);
+	--secondary-foreground: var(--honami-text);
+	--muted: var(--honami-surface-hover);
+	--muted-foreground: var(--honami-text-muted);
+	--accent: var(--honami-accent);
+	--accent-foreground: var(--honami-accent-foreground);
+	--destructive: var(--honami-error);
+	--border: var(--honami-border);
+	--input: var(--honami-border);
+	--ring: var(--honami-accent);
+	--chart-1: #f9a8d4;
+	--chart-2: #f472b6;
+	--chart-3: #ec4899;
+	--chart-4: #db2777;
+	--chart-5: #be185d;
+	--sidebar: var(--honami-surface);
+	--sidebar-foreground: var(--honami-text);
+	--sidebar-primary: var(--honami-accent);
+	--sidebar-primary-foreground: var(--honami-accent-foreground);
+	--sidebar-accent: var(--honami-surface-hover);
+	--sidebar-accent-foreground: var(--honami-text);
+	--sidebar-border: var(--honami-border);
+	--sidebar-ring: var(--honami-accent);
+}
+
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	html {
+		font-family: var(--font-sans);
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	body {
+		margin: 0;
+		background-color: var(--honami-background);
+		color: var(--honami-text);
+		transition:
+			background-color var(--honami-transition) ease,
+			color var(--honami-transition) ease;
+	}
+
+	::selection {
+		background-color: var(--honami-accent);
+		color: var(--honami-accent-foreground);
+	}
+
+	select option {
+		background-color: var(--honami-surface);
+		color: var(--honami-text);
+		padding: 0.5rem;
+	}
+
+	select option:hover,
+	select option:focus,
+	select option:checked {
+		background-color: var(--honami-accent);
+		color: var(--honami-accent-foreground);
+	}
+
+	::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: var(--honami-surface);
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--honami-border-strong);
+		border-radius: var(--honami-radius);
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--honami-text-muted);
+	}
+}

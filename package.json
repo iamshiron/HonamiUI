@@ -1,0 +1,25 @@
+{
+	"name": "@honami-ui/root",
+	"version": "1.0.0",
+	"description": "",
+	"private": true,
+	"main": "index.js",
+	"scripts": {
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"typecheck": "turbo run typecheck",
+		"test": "turbo run test",
+		"clean": "turbo run clean",
+		"format": "biome format --write",
+		"lint": "biome lint --fix"
+	},
+	"keywords": [],
+	"author": "shiron",
+	"license": "MIT",
+	"type": "commonjs",
+	"packageManager": "pnpm@10.26.0",
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.4",
+		"turbo": "^2.8.10"
+	}
+}
